@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pregunta</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 100px;
+    }
+
+    #si {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #no {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+    }
+
+    #mensaje {
+      font-size: 30px;
+      display: none;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="pregunta">¿Me dejas tener amigas lesbianas?</h1>
+
+  <button id="si" onclick="respuestaSi()">Sí</button>
+  <button id="no" onclick="respuestaNo()">No</button>
+
+  <h2 id="mensaje">Muchas gracias amorcito ❤️</h2>
+
+  <script>
+    let tamaño = 20;
+
+    function respuestaNo() {
+      tamaño += 10;
+      let botonSi = document.getElementById("si");
+      botonSi.style.fontSize = tamaño + "px";
+      botonSi.style.padding = (tamaño/2) + "px " + tamaño + "px";
+
+      // Opcional: si crece mucho, ocupa toda la pantalla
+      if (tamaño > 100) {
+        botonSi.style.position = "fixed";
+        botonSi.style.top = "0";
+        botonSi.style.left = "0";
+        botonSi.style.width = "100vw";
+        botonSi.style.height = "100vh";
+      }
+    }
+
+    function respuestaSi() {
+      document.getElementById("pregunta").style.display = "none";
+      document.getElementById("si").style.display = "none";
+      document.getElementById("no").style.display = "none";
+      document.getElementById("mensaje").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
